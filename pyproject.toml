@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floorball-ai"
+version = "0.1.0"
+description = "Floorball AI Analytics – detekce, sledování a identifikace hráčů, čas na hřišti a střídání (MVP 1+2)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "ultralytics>=8.3",
+  "lap>=0.5.12",
+  "opencv-python-headless>=4.8",
+  "numpy",
+  "pandas>=2.0",
+  "pyarrow",
+  "openpyxl",
+  "scikit-learn",
+  "sqlalchemy>=2.0",
+  "pydantic>=2.0",
+  "pyyaml",
+  "streamlit>=1.35",
+  "plotly",
+]
+
+[project.optional-dependencies]
+ocr = ["easyocr>=1.7"]
+dev = ["pytest"]
+
+[project.scripts]
+floorball-ai = "floorball_ai.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["floorball_ai*"]
+
+[tool.setuptools.package-data]
+floorball_ai = ["trackers/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

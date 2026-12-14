@@ -1,0 +1,22 @@
+# Popis zápasu pro: floorball-ai analyze examples/match_example.yaml
+name: "FBC Domácí – SK Hosté"
+date: "2026-12-12"
+video: zapas.mp4             # cesta k videu (relativně k tomuto souboru)
+period_length_min: 20
+periods:                     # začátek/konec třetin v čase VIDEA (prázdné = celé video)
+  - {start: "0:45", end: "28:10"}
+  - {start: "38:00", end: "1:05:30"}
+  - {start: "1:15:00", end: "1:43:20"}
+home:
+  name: FBC Domácí
+  roster_csv: roster_home.csv
+away:
+  name: SK Hosté
+  roster_csv: roster_away.csv
+settings:
+  model: yolo11n.pt          # na GPU doporučeno yolo11s.pt / yolo11m.pt
+  device: auto               # auto | cpu | cuda:0 | mps
+  imgsz: 960
+  frame_stride: auto         # auto = 1 na GPU, 3 na CPU
+  gap_tolerance_s: 25
+  min_shift_s: 5

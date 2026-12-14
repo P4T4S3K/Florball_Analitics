@@ -1,0 +1,13 @@
+# BoT-SORT nastavený pro florbal: sledující kamera (GMC) a delší okluze.
+tracker_type: botsort
+track_high_thresh: 0.3
+track_low_thresh: 0.1
+new_track_thresh: 0.35
+track_buffer: 60          # snímků; při frame_stride>1 odpovídá delšímu času
+match_thresh: 0.8
+fuse_score: True
+gmc_method: sparseOptFlow # kompenzace pohybu kamery (pan/zoom)
+proximity_thresh: 0.5
+appearance_thresh: 0.8
+with_reid: False
+model: auto
